@@ -350,3 +350,7 @@ Docker 构建使用服务级源码复制和共享 BuildKit 缓存。日常迭代
 - 素材可靠性优化后再次完成 Go 全仓测试、Hertz `go vet`、前端 37 个测试文件/60 个用例和三套生产构建；版本化数据库修复已在现有 MySQL 卷登记且保留 40 条历史审计记录。
 - 新 Hertz 镜像已在 Ubuntu WSL Docker Engine 重建并运行：`/live` 与 `/ready` 分离，后台审计报告 3 个引用、0 缺失、0 损坏、0 非法路径，六项 `flash_mall_upload_integrity_*` 指标可采集。
 - 验收订单 `durable-assets-1784795832540` 验证了中文/emoji 快照和 WebP 内容哈希，随后通过用户取消链路进入 `closed`；商品 106 的原名称、图片和总库存均已恢复。
+
+### RN 移动端（第一期）
+
+独立入口位于 [mobile/](../mobile/README.md)，复用 Hertz 的商品、认证和订单接口，不改变默认部署拓扑。覆盖商品详情、待支付订单创建和订单查询；弱网恢复按原 `request_id` 查单与重放。设备运行步骤、自动测试范围与真实网关验收单见移动端 README。
